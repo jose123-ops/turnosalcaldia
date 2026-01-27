@@ -1,0 +1,7 @@
+{
+  "name": "TurnoEnRolar",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
