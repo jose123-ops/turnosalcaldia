@@ -1,0 +1,21 @@
+.pantalla {
+  text-align: center;
+  --background: black;
+  color: white;
+
+  h1 {
+    font-size: 6vw;   // tamaño adaptativo
+    margin-top: 5vh;
+  }
+
+  h2 {
+    font-size: 18vw;  // número gigante
+    color: red;
+    font-weight: bold;
+  }
+
+  ion-button {
+    --color: white;
+    --background: transparent;
+  }
+}

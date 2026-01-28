@@ -1,0 +1,27 @@
+<ion-content class="ion-padding">
+
+  <ion-item>
+    <ion-label position="stacked">Prefijo</ion-label>
+    <ion-input [(ngModel)]="prefijo"></ion-input>
+  </ion-item>
+
+  <ion-button color="primary" expand="block" (click)="nuevoTurno()">
+  ➕ Generar turno
+</ion-button>
+
+<ion-button color="warning" expand="block" (click)="repetirTurno()">
+  🔁 Repetir turno
+</ion-button>
+
+<ion-button color="danger" expand="block" (click)="reiniciarContador()">
+  🔄 Reiniciar contador
+</ion-button>
+
+
+  <ion-card >
+    <ion-card-content>
+      Último turno: <b>{{ ultimoTurno }}</b>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
