@@ -1,9 +1,28 @@
 .pantalla-content {
-  --background: #ffffff; // fondo negro o puedes cambiar a blanco
+  --background: none;
+  position: relative;
+  overflow: hidden;
+
+  background: url('/assets/icon/alcaldia.png') no-repeat center center / cover;
+  background-size: 62%;
+
+
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: 100%;
+}
+
+.pantalla-content::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(204, 202, 202, 0.4); // poco opaco
+  z-index: 0;
+}
+.pantalla-content * {
+  position: relative;
+  z-index: 1;
 }
 
 .turno-container {
@@ -12,13 +31,20 @@
 }
 
 .turno-numero {
-  font-size: 45rem; // número gigante
-  color: red;       // color rojo
+  font-size: 46rem;
+  color: rgb(0, 4, 255);
   font-weight: bold;
-  text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.8); }
-  to { opacity: 1; transform: scale(1); }
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }

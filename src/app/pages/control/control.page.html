@@ -1,27 +1,49 @@
-<ion-content class="ion-padding">
+<ion-grid class="grid-ajustado">
+  <ion-row>
 
-  <ion-item>
-    <ion-label position="stacked">Prefijo</ion-label>
-    <ion-input [(ngModel)]="prefijo"></ion-input>
-  </ion-item>
+    <ion-col size="12" size-md="4" class="col-ajustada">
+      <ion-card class="card-accion primary" (click)="nuevoTurno()">
+        <ion-card-content>
+          <h2>Generar turno</h2>
+          <img style="width:129px; margin-top: 33px;" src="assets/icon/generar.png" alt="Generar turno"
+            class="icono-accion">
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
 
-  <ion-button color="primary" expand="block" (click)="nuevoTurno()">
-  ➕ Generar turno
-</ion-button>
+    <ion-col size="12" size-md="4" class="col-ajustada">
+      <ion-card class="card-accion warning" (click)="repetirTurno()">
+        <ion-card-content>
+          <h2>Repetir turno</h2>
+          <img style="width:129px; margin-top: 33px;" src="assets/icon/repetir.png" alt="Repetir turno"
+            class="icono-accion">
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
 
-<ion-button color="warning" expand="block" (click)="repetirTurno()">
-  🔁 Repetir turno
-</ion-button>
+    <ion-col size="12" size-md="4" class="col-ajustada">
+      <ion-card class="card-accion danger" (click)="reiniciarContador()">
+        <ion-card-content>
+          <h2>Reiniciar contador</h2>
+          <img style="width:129px; margin-top: 33px;" src="assets/icon/reiniciar.png" alt="Reiniciar contador"
+            class="icono-accion">
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
 
-<ion-button color="danger" expand="block" (click)="reiniciarContador()">
-  🔄 Reiniciar contador
-</ion-button>
+  <!--  <ion-col size="12" size-md="4" class="col-ajustada">
+      <ion-card class="card-accion purple" >
+        <ion-card-content>
+          <h2>Retroceder Turno</h2>
+          <img style="width:129px; margin-top: 33px;" src="assets/icon/reiniciar.png" alt="Reiniciar contador"
+            class="icono-accion">
+        </ion-card-content>
+      </ion-card>
+    </ion-col> -->
 
+    <ion-card style="margin-top: 20px; width: 100%; text-align: center;">
+        <h2 style="font-size: 44px;" >Ultimo Turno: {{ultimoTurno}}</h2>
+    </ion-card>
 
-  <ion-card >
-    <ion-card-content>
-      Último turno: <b>{{ ultimoTurno }}</b>
-    </ion-card-content>
-  </ion-card>
-
-</ion-content>
+  </ion-row>
+</ion-grid>

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { TurnoService } from '../../services/turnos.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-control',
@@ -10,8 +11,18 @@ export class ControlPage {
 
   prefijo = '';
   ultimo = '';
-   ultimoTurno: string = '---'; // variable para mostrar en pantalla
-  constructor(private turnoService: TurnoService) {}
+  ultimoTurno: string = '---'; // variable para mostrar en pantalla
+    private sub!: Subscription;
+  constructor(private turnoService: TurnoService) {
+
+
+     this.sub = this.turnoService.turno$.subscribe(turno => {
+    if (turno && turno !== this.ultimoTurno) {
+      const numero = parseInt(turno.replace(/\D/g, ''), 10);
+    this.ultimoTurno = numero.toString(); // solo números en pantalla
+    }
+  });
+  }
   
   async nuevoTurno() {
   const turno = await this.turnoService.generarTurno('A'); // aún puedes usar prefijo
@@ -19,7 +30,8 @@ export class ControlPage {
   const mensaje = new SpeechSynthesisUtterance(
     `Número ${numero}, acercarse a registro`
   );
-    this.ultimoTurno = numero.toString(), // solo números en pantalla
+    this.ultimoTurno = numero.toString();  // solo números en pantalla
+    console.log('Turno generado:', this.ultimoTurno); // para depuración
 
   mensaje.lang = 'es-ES';
   mensaje.rate = 0.9;
@@ -36,7 +48,8 @@ async repetirTurno() {
       `Número ${numero}, acercarse a registro`
     );
        this.ultimoTurno = numero.toString(), // solo números en pantalla
-    
+   
+
     mensaje.lang = 'es-ES';
     mensaje.rate = 0.9;
     mensaje.volume = 1;
@@ -51,4 +64,6 @@ async reiniciarContador() {
     this.ultimoTurno = '---'; // actualiza ControlPage también
   }
 }
+
+
 }

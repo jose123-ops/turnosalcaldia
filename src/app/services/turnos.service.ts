@@ -56,6 +56,8 @@ getUltimoTurno(): string {
       this.repetirSubject.next(turno);
     }
   }
+
+  
 async reiniciarContador() {
   const contRef = ref(this.db, 'contador');
   await set(contRef, 0);              // Reinicia el contador a 0

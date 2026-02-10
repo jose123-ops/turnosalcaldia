@@ -35,3 +35,95 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import "@ionic/angular/css/palettes/dark.system.css";
+
+
+/* Card tipo botón */
+ion-card.card-accion {
+  width: 373px;
+  height: 265px;
+  border-radius: 22px;
+  color: white;
+  cursor: pointer;
+  margin: 0 auto;
+  transition: transform 0.15s ease;
+align-content: start;
+}
+
+/* Colores */
+ion-card.card-accion.primary {
+  --background: #3880ff;
+}
+
+ion-card.card-accion.warning {
+  --background: #ffb703;
+}
+
+ion-card.card-accion.danger {
+  --background: #eb445a;
+}
+
+ion-card.card-accion.purple {
+  --background: #8f08e9;
+}
+
+/* Contenido */
+ion-card.card-accion ion-card-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+ion-card.card-accion ion-icon {
+  font-size: 64px;
+  margin-bottom: 12px;
+}
+
+ion-card.card-accion h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+/* Efecto click */
+ion-card.card-accion:active {
+  transform: scale(0.96);
+}
+
+/* Grid compacto */
+.grid-ajustado {
+  padding: 44px !important;
+ margin-left: 0;
+}
+
+.grid-ajustado ion-row {
+  margin: 22 !important;
+}
+
+.col-ajustada {
+  padding: 6px !important; /* controla separación */
+}
+
+/* Card */
+ion-card.card-accion {
+  margin: 0 !important;
+}
+
+
+/* En pantallas pequeñas: 100% ancho */
+@media (max-width: 1220px) {
+  ion-card.card-accion {
+    max-width: 100%;
+  }
+}
+
+.col-ajustada {
+  padding: 4px !important; /* controla separación */
+}
+
+/* Card */
+ion-card.card-accion {
+  margin: 0 !important;
+}
+
+
